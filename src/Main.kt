@@ -24,9 +24,14 @@ fun main() {
         if (productoCompra.equals("Salir", ignoreCase = true)) {
             compraFinalizada = true
             println("Gracias por su compra")
-
         } else if (productoCompra in inventario) {
             println("Tu producto es : $productoCompra")
+            print("Ingrese la cantidad a comprar: ")
+            val cantidadEntrada = readLine()?.trim()
+            val cantidadCompra = cantidadEntrada?.toInt() ?: 0
+            println("el stock actual es : ${inventario[productoCompra]}")
+        } else {
+            println("Producto no encontrado. Por favor, elige un producto de la lista")
         }
     }
 }
